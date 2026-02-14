@@ -1,0 +1,22 @@
+[build]
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+  RESEND_API_KEY = "re_CJVrAsFK_McpFyP95Q7byLx19u4qs72T"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[dev]
+  command = "npm run dev"
+  functions = "netlify/functions"
+  publish = "."
+  port = 8888
+  targetPort = 3000
+
+[dev.environment]
+  RESEND_API_KEY = "re_CJVrAsFK_McpFyP95Q7byLx19u4qs72T"
